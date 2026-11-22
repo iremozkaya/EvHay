@@ -2,7 +2,8 @@
 
 <head>
     <title> Başvuru Sayfası </title>
-    <link rel="stylesheet" href="css/stil.css">
+    <link rel="stylesheet" href="stil.css">
+    <script src="uygulama.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
@@ -28,14 +29,14 @@
                 <tr>
                     <td>Adınız: </td>
                     <td>
-                        <input type="text">
+                        <input type="text" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Soyadınız: </td>
                     <td>
-                        <input type="text">
+                        <input type="text" required>
                     </td>
                 </tr>
 
@@ -49,15 +50,15 @@
                 <tr>
                     <td>Telefon: </td>
                     <td>
-                        <input type="number">
+                        <input type="number" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Sahiplenmek istediğiniz hayvan cinsi:</td>
                     <td>
-                        <select>
-                            <option></option>
+                        <select id="basvuruCins">
+                            <option value="">Seçiniz</option>
                             <option>Kedi</option>
                             <option>Köpek</option>
                             <option>Hamster</option>
@@ -105,18 +106,20 @@
                 <tr>
                     <td></td>
                     <td>
-                        <textarea placeholder="Eğer evet ise, yeni hayvanla anlaşabilir mi?"></textarea>
+                        <textarea placeholder="Eğer evet ise, yeni hayvanla anlaşabilir mi?" required></textarea>
                     </td>
                 </tr>
 
                 <tr>
                     <td></td>
                     <td>
-                        <button type="button">KAYDET</button>
+                        <button id="basvuruKaydet" type="button">KAYDET</button>
                     </td>
                 </tr>
                 </tr>
             </table>
+            <p id="basvuruSonuc"></p>
+            <div id="uygunIlanlar"></div>
         </form>
     </main>
 </body>

@@ -2,7 +2,8 @@
 
 <head>
     <title> İlan Sayfası</title>
-    <link rel="stylesheet" href="css/stil.css">
+    <link rel="stylesheet" href="stil.css">
+    <script src="uygulama.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
@@ -23,42 +24,42 @@
 
     <main>
         <h1>İlan Formu</h1>
-        <form>
+        <form id="ilan_formu">
             <table>
 
                 <tr>
                     <td>Adınız: </td>
                     <td>
-                        <input type="text">
+                        <input type="text" id="ilanAd" name="ad" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Soyadınız: </td>
                     <td>
-                        <input type="text">
+                        <input type="text" id="ilanSoyad" name="soyad" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Email: </td>
                     <td>
-                        <input type="email">
+                        <input type="email" id="ilanEmail" name="email">
                     </td>
                 </tr>
 
                 <tr>
                     <td>Telefon: </td>
                     <td>
-                        <input type="number">
+                        <input type="tel" id="ilanTel" name="telefon" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Hayvanınızın cinsi:</td>
                     <td>
-                        <select>
-                            <option></option>
+                        <select name="cins" id="ilanCins" required>
+                            <option value="">Seçiniz</option>
                             <option>Kedi</option>
                             <option>Köpek</option>
                             <option>Hamster</option>
@@ -71,33 +72,34 @@
                 </tr>
                 <tr>
                     <td>Neden sahiplendirmek istiyorsunuz?</td>
-                    <td><textarea></textarea></td>
+                    <td><textarea name="neden" id="ilanNeden"></textarea></td>
                 </tr>
 
                 <tr>
                     <td>Hayvanınızın bir hastalığı var mı?</td>
                     <td>
-                        <input type="radio" id="evet" name="hastalik">evet
-                        <input type="radio" id="hayır" name="hastalik">hayır<br>
-                        <textarea placeholder="Varsa açıklayınız."></textarea>
+                        <label><input type="radio" id="evet" name="hastalik">evet</label>
+                        <label><input type="radio" id="hayır" name="hastalik">hayır<br></label>
+                        <textarea name="hasta_mi" id="ilanHastalik" placeholder="Varsa açıklayınız."></textarea>
                     </td>
                 </tr>
                 <tr>
                     <td>Hayvanınız insanlarla, çocuklarla ve diğer evcil hayvanlarla anlaşabiliyor mu?</td>
-                    <td><input type="text"></td>
+                    <td><input type="text" id="ilanUyum" name="uyum"></td>
                 </tr>
                 <tr>
                     <td>Hayvan verilirken yanında temel eşyaları da teslim edilecek mi?</td>
-                    <td><textarea placeholder="Açıklayınız."></textarea> </td>
+                    <td><textarea name="esyalar" id="ilanEsya" placeholder="Açıklayınız."></textarea> </td>
                 </tr>
                 <tr>
                     <td></td>
                     <td>
-                        <button type="button">KAYDET</button>
+                        <button id="ilanKaydet" type="button">KAYDET</button>
                     </td>
                 </tr>
                 </tr>
             </table>
+            <p id="ilanSonuc"></p>
         </form>
 
     </main>
