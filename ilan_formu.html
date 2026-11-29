@@ -9,7 +9,10 @@
 
 <body>
     <header>
-        <h1> Hayvan dostlarımıza yuva bulalım! </h1>
+        <div>
+            <h1>EvHay</h1>
+            <p>Hayvan dostlarımıza yuva bulalım!</p>
+        </div>
         <nav>
             <ul>
                 <li><a href="index.html">Ana Sayfa</a> </li>
@@ -23,7 +26,8 @@
     </header>
 
     <main>
-        <h1>İlan Formu</h1>
+        <h1>İlan Formu 🐾 </h1>
+        <p>Evcil dostunuz için en doğru yuvayı bulmak için lütfen aşağıdaki bilgileri eksiksiz doldurun.</p>
         <form id="ilan_formu">
             <table>
 
@@ -78,8 +82,8 @@
                 <tr>
                     <td>Hayvanınızın bir hastalığı var mı?</td>
                     <td>
-                        <label><input type="radio" id="evet" name="hastalik">evet</label>
-                        <label><input type="radio" id="hayır" name="hastalik">hayır<br></label>
+                        <label><input type="radio" id="evet" name="hastalik" value="var">evet</label>
+                        <label><input type="radio" id="hayır" name="hastalik" value="yok">hayır<br></label>
                         <textarea name="hasta_mi" id="ilanHastalik" placeholder="Varsa açıklayınız."></textarea>
                     </td>
                 </tr>
@@ -97,7 +101,7 @@
                         <button id="ilanKaydet" type="button">KAYDET</button>
                     </td>
                 </tr>
-                </tr>
+
             </table>
             <p id="ilanSonuc"></p>
         </form>

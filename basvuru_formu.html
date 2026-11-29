@@ -10,7 +10,10 @@
 <body>
 
     <header>
-        <h1> Hayvan dostlarımıza yuva bulalım! </h1>
+        <div>
+            <h1>EvHay</h1>
+            <p>Hayvan dostlarımıza yuva bulalım!</p>
+        </div>
         <nav>
             <ul>
                 <li><a href="index.html">Ana Sayfa</a> </li>
@@ -29,28 +32,28 @@
                 <tr>
                     <td>Adınız: </td>
                     <td>
-                        <input type="text" required>
+                        <input type="text" id="basvuruAd" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Soyadınız: </td>
                     <td>
-                        <input type="text" required>
+                        <input type="text" id="basvuruSoyad" required>
                     </td>
                 </tr>
 
                 <tr>
                     <td>Email: </td>
                     <td>
-                        <input type="email">
+                        <input type="email" id="basvuruEmail">
                     </td>
                 </tr>
 
                 <tr>
                     <td>Telefon: </td>
                     <td>
-                        <input type="number" required>
+                        <input type="number" id="basvuruTel" required>
                     </td>
                 </tr>
 
@@ -68,45 +71,21 @@
                         </select>
                     </td>
                 </tr>
-                <tr>
-                    <td>Ev tipiniz nedir?</td>
-                    <td>
-                        <select>
-                            <option></option>
-                            <option>Apartman</option>
-                            <option>Müstakil ev</option>
-                            <option>Bahçeli ev</option>
-                            <option>Diğer</option>
-                        </select>
-                    </td>
-                </tr>
-                <tr>
-                    <td>Gün içinde evde ortalama ne kadar vakit geçiriyorsunuz?<br><br></td>
-                    <td>
-                        <label><input type="radio" name="saat"> 0-3 saat</label>
-                        <label><input type="radio" name="saat"> 3-6 saat</label>
-                        <label><input type="radio" name="saat"> 6-10 saat</label>
-                    </td>
-                </tr>
+
+
 
                 <tr>
                     <td>Evinizde 0-12 yaş arası çocuk var mı?</td>
                     <td>
-                        <input type="radio" name="cocuk">evet
-                        <input type="radio" name="cocuk">hayır
+                        <input type="radio" name="cocuk" value="evet">evet
+                        <input type="radio" name="cocuk" value="hayir">hayır
                     </td>
                 </tr>
                 <tr>
                     <td>Evinizde başka hayvan besliyor musunuz?</td>
                     <td>
-                        <input type="radio" name="hayvan">evet
-                        <input type="radio" name="hayvan">hayır
-                    </td>
-                </tr>
-                <tr>
-                    <td></td>
-                    <td>
-                        <textarea placeholder="Eğer evet ise, yeni hayvanla anlaşabilir mi?" required></textarea>
+                        <input type="radio" name="hayvan" value="evet">evet
+                        <input type="radio" name="hayvan" value="hayir">hayır
                     </td>
                 </tr>
 
@@ -116,7 +95,7 @@
                         <button id="basvuruKaydet" type="button">KAYDET</button>
                     </td>
                 </tr>
-                </tr>
+
             </table>
             <p id="basvuruSonuc"></p>
             <div id="uygunIlanlar"></div>

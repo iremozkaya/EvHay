@@ -16,6 +16,8 @@ if (ilanKaydetDugmesi !== null) {
         const neden = document.querySelector("#ilanNeden").value;
         const uyum = document.querySelector("#ilanUyum").value;
         const esyalar = document.querySelector("#ilanEsya").value;
+        const hastalikAciklama = document.querySelector("#ilanHastalik").value;
+        const seciliHastalik = document.querySelector('input[name="hastalik"]:checked');
         const mesaj = document.querySelector("#ilanSonuc");
 
 
@@ -25,11 +27,20 @@ if (ilanKaydetDugmesi !== null) {
         }
 
 
+        let hastalikDurumu = "Belirtilmedi";
+        if (seciliHastalik !== null) {
+            hastalikDurumu = seciliHastalik.value;
+            if (hastalikAciklama !== "") {
+                hastalikDurumu += " (" + hastalikAciklama + ")";
+            }
+        }
+
         const yeniIlan = {
             sahip: ad + " " + soyad,
             telefon: telefon,
             cins: cins,
             neden: neden,
+            hastalik: hastalikDurumu,
             uyum: uyum,
             esyalar: esyalar
         };
@@ -52,12 +63,13 @@ if (ilanListesiAlani !== null) {
         for (let i = 0; i < ilanlar.length; i++) {
             const ilan = ilanlar[i];
             const kart = document.createElement("div");
-            kart.classList.add("ilan_karti");
+            kart.classList.add("kartlar");
 
             kart.innerHTML =
                 "<h5>" + ilan.cins + " - Sahiplendirme İlanı</h5>" +
                 "<p><strong>İlan Sahibi:</strong> " + ilan.sahip + " (" + ilan.telefon + ")</p>" +
                 "<p><strong>Sahiplendirme Nedeni:</strong> " + ilan.neden + "</p>" +
+                "<p><strong>Sağlık Durumu:</strong> " + (ilan.hastalik || "Belirtilmedi") + "</p>" +
                 "<p><strong>Uyum Durumu:</strong> " + ilan.uyum + "</p>" +
                 "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
 
@@ -71,9 +83,22 @@ const basvuruKaydetDugmesi = document.querySelector("#basvuruKaydet");
 
 if (basvuruKaydetDugmesi !== null) {
     basvuruKaydetDugmesi.addEventListener("click", function () {
+        const ad = document.querySelector("#basvuruAd").value;
+        const soyad = document.querySelector("#basvuruSoyad").value;
         const secilenCins = document.querySelector("#basvuruCins").value;
+        const seciliCocuk = document.querySelector('input[name="cocuk"]:checked');
+        const seciliHayvan = document.querySelector('input[name="hayvan"]:checked');
+
         const basvuruMesaj = document.querySelector("#basvuruSonuc");
         const uygunIlanlarAlani = document.querySelector("#uygunIlanlar");
+
+        if (ad === "" || soyad === "") {
+            basvuruMesaj.textContent = "Lütfen adınızı ve soyadınızı giriniz.";
+            return;
+        }
+
+        const cocukVarMi = seciliCocuk ? seciliCocuk.value : "hayir";
+        const hayvanVarMi = seciliHayvan ? seciliHayvan.value : "hayir";
 
         basvuruMesaj.textContent = "Başvurunuz alındı! Aşağıdaki ilanları inceleyebilirsiniz:";
         uygunIlanlarAlani.innerHTML = "";
@@ -88,17 +113,22 @@ if (basvuruKaydetDugmesi !== null) {
         for (let i = 0; i < ilanlar.length; i++) {
             const ilan = ilanlar[i];
 
+            const uyumMetni = (ilan.uyum || "").toLowerCase();
 
-            if (secilenCins === "" || ilan.cins === secilenCins) {
+            const uyumsuzMu = (cocukVarMi === "evet" || hayvanVarMi === "evet") &&
+                (uyumMetni.includes("hayır") || uyumMetni.includes("anlaşamaz"));
+
+            if ((secilenCins === "" || ilan.cins === secilenCins) && !uyumsuzMu) {
                 bulunanSayisi = bulunanSayisi + 1;
 
                 const kart = document.createElement("div");
-                kart.classList.add("ilan_karti");
+                kart.classList.add("kartlar");
 
                 kart.innerHTML =
                     "<h5>" + ilan.cins + " - Sahiplendirme İlanı</h5>" +
                     "<p><strong>İlan Sahibi:</strong> " + ilan.sahip + " (" + ilan.telefon + ")</p>" +
                     "<p><strong>Sahiplendirme Nedeni:</strong> " + ilan.neden + "</p>" +
+                    "<p><strong>Sağlık Durumu:</strong> " + (ilan.hastalik || "Belirtilmedi") + "</p>" +
                     "<p><strong>Uyum Durumu:</strong> " + ilan.uyum + "</p>" +
                     "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
 
@@ -107,7 +137,7 @@ if (basvuruKaydetDugmesi !== null) {
         }
 
         if (bulunanSayisi === 0) {
-            uygunIlanlarAlani.textContent = "Seçtiğiniz (" + secilenCins + ") cinsinde henüz ilan bulunmuyor.";
+            uygunIlanlarAlani.textContent = "Kriterlerinize uygun aktif ilan bulunmuyor.";
         }
     });
 }

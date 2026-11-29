@@ -1,11 +1,10 @@
 :root {
-    --ana-renk: #14213D;
+    --ana-renk: #324626;
     --vurgu-renk: #e2a77a;
     --baglanti-renk: rgb(38, 137, 191);
     --zemin: #fafaef;
-    --metin: #1F2937;
     --kenar: #D0D5DD;
-    --header: #f9e8ed;
+
 }
 
 header {
@@ -15,11 +14,16 @@ header {
     background-color: var(--ana-renk);
     font-size: 1.3rem;
     font-weight: bold;
+    color: var(--zemin);
 }
 
 header h1 {
-    color: var(--header);
-    font-size: 1.4rem;
+    color: var(--zemin);
+    margin: 0;
+}
+
+header p {
+    margin: 0;
 }
 
 nav {
@@ -36,7 +40,7 @@ nav a {
     text-decoration: none;
     display: block;
     border-radius: 6px;
-    color: var(--header);
+    color: var(--zemin);
 }
 
 nav a:hover,
@@ -63,10 +67,6 @@ body {
 }
 
 
-h1 {
-    color: var(--ana-renk);
-}
-
 h5 {
     font-size: 1.4rem;
     color: rgb(46, 82, 32);
@@ -87,6 +87,69 @@ footer {
     font-size: 0.9rem;
 }
 
+
+
+button {
+    padding: 10px 24px;
+    border-radius: 6px;
+    background-color: var(--vurgu-renk);
+    color: white;
+    font-weight: bold;
+}
+
+
+.kartlar {
+    flex: 1;
+    border: 1px solid var(--kenar);
+    border-left: 5px solid var(--vurgu-renk);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background-color: var(--zemin);
+}
+
+.tanitim {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.tanitim img {
+    width: 320px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid var(--vurgu-renk);
+}
+
+/*Form Sayfası*/
+
+form table {
+    border-collapse: separate;
+    border-spacing: 0 14px;
+}
+
+
+form td:first-child {
+    padding-right: 24px;
+    font-weight: bold;
+}
+
+
+form input:not([type="radio"]),
+form select,
+form textarea {
+    width: 100%;
+    max-width: 450px;
+    padding: 10px 12px;
+}
+
+::placeholder {
+    color: #9CA3AF;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
 input,
 select,
 textarea {
@@ -101,25 +164,10 @@ textarea:focus {
     outline: 2px solid var(--vurgu-renk);
 }
 
-button {
-    padding: 10px 24px;
-    border-radius: 6px;
-    background-color: var(--vurgu-renk);
-    color: white;
-    font-weight: bold;
-}
 
-::placeholder {
-    color: #9CA3AF;
-    font-style: italic;
-    font-size: 0.9rem;
-}
 
-.ilan_karti {
-    border: 1px solid var(--kenar);
-    border-left: 5px solid var(--vurgu-renk);
-    border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 16px;
-    background-color: var(--zemin);
+.hakkimda-kartlar {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
 }
