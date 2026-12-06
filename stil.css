@@ -1,25 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&display=swap");
+
 :root {
     --ana-renk: #324626;
     --vurgu-renk: #e2a77a;
-    --baglanti-renk: rgb(38, 137, 191);
+    --baglanti-renk: #7a9757;
     --zemin: #fafaef;
-    --kenar: #D0D5DD;
-
+    --kenar: rgb(187, 184, 184);
 }
+
+body {
+    margin: 0;
+    font-family: "Nunito", "Segoe UI", Arial, sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--ana-renk);
+    background-color: var(--zemin);
+}
+
 
 header {
     display: flex;
     align-items: center;
     padding: 6px 12px;
     background-color: var(--ana-renk);
+    background-color: var(--ana-renk);
     font-size: 1.3rem;
-    font-weight: bold;
     color: var(--zemin);
 }
 
 header h1 {
-    color: var(--zemin);
     margin: 0;
+    font-size: 2rem;
+    font-family: "Lora", serif;
 }
 
 header p {
@@ -39,38 +51,39 @@ nav ul {
 nav a {
     text-decoration: none;
     display: block;
-    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    border-radius: 999px;
     color: var(--zemin);
+    transition: background-color 0.2s;
 }
 
-nav a:hover,
+nav a:hover {
+    background-color: var(--zemin);
+    color: var(--ana-renk);
+}
+
 nav a.current {
     background-color: var(--zemin);
     color: var(--ana-renk);
+    border: 2px solid var(--vurgu-renk);
+    font-weight: 700;
 }
 
 main {
-    max-width: 1200px;
-    margin: 24px auto;
+    max-width: 1000px;
+    margin: 50px auto 24px;
     padding: 32px;
     background-color: white;
     border-radius: 12px;
-    border: 1px solid var(--kenar);
+    border: none;
+    box-shadow: 0 8px 24px rgba(50, 70, 38, 0.12);
 }
-
-body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: var(--ana-renk);
-    background-color: var(--zemin);
-}
-
 
 h5 {
     font-size: 1.4rem;
-    color: rgb(46, 82, 32);
-    font-weight: bold;
+    color: var(--ana-renk);
+
 }
 
 a {
@@ -81,20 +94,27 @@ a:hover {
     color: var(--vurgu-renk);
 }
 
-
 footer {
     text-align: center;
     font-size: 0.9rem;
+    padding: 16px;
 }
-
-
 
 button {
     padding: 10px 24px;
-    border-radius: 6px;
-    background-color: var(--vurgu-renk);
+    border-radius: 999px;
+    border: none;
+    background-color: var(--baglanti-renk);
     color: white;
+    font-family: inherit;
     font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: var(--ana-renk);
+    transform: translateY(-2px);
 }
 
 
@@ -106,7 +126,28 @@ button {
     padding: 16px;
     margin-bottom: 16px;
     background-color: var(--zemin);
+    box-shadow: 0 4px 12px rgb(153, 152, 152);
 }
+
+.kartlar ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#ilanListesi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.hakkimda-kartlar {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+}
+
 
 .tanitim {
     display: flex;
@@ -121,6 +162,7 @@ button {
     border-radius: 12px;
     border: 3px solid var(--vurgu-renk);
 }
+
 
 /*Form Sayfası*/
 
@@ -153,6 +195,7 @@ form textarea {
 input,
 select,
 textarea {
+    font-family: inherit;
     border: 1px solid var(--kenar);
     border-radius: 6px;
     background-color: white;
@@ -166,8 +209,26 @@ textarea:focus {
 
 
 
-.hakkimda-kartlar {
-    display: flex;
-    gap: 24px;
-    margin-top: 24px;
+
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav {
+        margin-left: 0;
+    }
+
+    form td {
+        display: block;
+    }
+
+    .tanitim,
+    .hakkimda-kartlar {
+        flex-direction: column;
+    }
+
 }

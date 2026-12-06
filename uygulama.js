@@ -7,6 +7,8 @@ if (ilanlar === null) {
 
 const ilanKaydetDugmesi = document.querySelector("#ilanKaydet");
 
+/* ILAN KAYDETME*/
+
 if (ilanKaydetDugmesi !== null) {
     ilanKaydetDugmesi.addEventListener("click", function () {
         const ad = document.querySelector("#ilanAd").value;
@@ -16,8 +18,8 @@ if (ilanKaydetDugmesi !== null) {
         const neden = document.querySelector("#ilanNeden").value;
         const uyum = document.querySelector("#ilanUyum").value;
         const esyalar = document.querySelector("#ilanEsya").value;
-        const hastalikAciklama = document.querySelector("#ilanHastalik").value;
         const seciliHastalik = document.querySelector('input[name="hastalik"]:checked');
+        const hastalikAciklama = document.querySelector("#ilanHastalik").value;
         const mesaj = document.querySelector("#ilanSonuc");
 
 
@@ -53,6 +55,7 @@ if (ilanKaydetDugmesi !== null) {
     });
 }
 
+/*ILAN LİSTELEME*/
 
 const ilanListesiAlani = document.querySelector("#ilanListesi");
 
@@ -73,11 +76,26 @@ if (ilanListesiAlani !== null) {
                 "<p><strong>Uyum Durumu:</strong> " + ilan.uyum + "</p>" +
                 "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
 
+            const silButonu = document.createElement("button");
+            silButonu.textContent = "İlanı Sil";
+
+            silButonu.addEventListener("click", function () {
+                if (confirm("Bu ilanı silmek istediğinize emin misiniz?")) {
+                    ilanlar.splice(i, 1);
+                    localStorage.setItem("evhayIlanlar", JSON.stringify(ilanlar));
+                    location.reload();
+                }
+            });
+
+            kart.appendChild(silButonu);
+
+
             ilanListesiAlani.appendChild(kart);
         }
     }
 }
 
+/*BASVURU ALINMASI*/
 
 const basvuruKaydetDugmesi = document.querySelector("#basvuruKaydet");
 
@@ -120,6 +138,18 @@ if (basvuruKaydetDugmesi !== null) {
 
             if ((secilenCins === "" || ilan.cins === secilenCins) && !uyumsuzMu) {
                 bulunanSayisi = bulunanSayisi + 1;
+
+                const basvurular = JSON.parse(localStorage.getItem("evhayBasvurular")) || [];
+                basvurular.push({
+                    ad: ad,
+                    soyad: soyad,
+                    secilenCins: secilenCins,
+                    cocukVarMi: cocukVarMi,
+                    hayvanVarMi: hayvanVarMi
+                });
+                localStorage.setItem("evhayBasvurular", JSON.stringify(basvurular));
+
+                /*FILTRELI ILAN LISTELEME*/
 
                 const kart = document.createElement("div");
                 kart.classList.add("kartlar");
