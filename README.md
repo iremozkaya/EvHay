@@ -2,7 +2,7 @@
 
 EvHay, evcil hayvan sahiplenmek isteyen kişilerle hayvanını sahiplendirmek zorunda kalan kullanıcıları bir araya getirmek amacıyla geliştirdiğim web tabanlı bir ilan ve eşleştirme platformudur.
 
-Bu projeyi Ağ Tabanlı Programlamaya Giriş dersi kapsamında, herhangi bir hazır kütüphane veya veritabanı kullanmadan temel web teknolojilerinin (HTML, CSS, JavaScript) çalışma mantığını pekiştirmek için geliştirdim.
+Bu projeyi Ağ Tabanlı Programlamaya Giriş dersi kapsamında, temel web teknolojilerinin (HTML, CSS, JavaScript) çalışma mantığını pekiştirmek için geliştirdim.
 
 ## Proje Özellikleri
 
@@ -16,7 +16,7 @@ Bu projeyi Ağ Tabanlı Programlamaya Giriş dersi kapsamında, herhangi bir haz
 
 * **HTML:** Sayfa iskeleti ve form yapıları (index.html, ilan_formu.html, about.html)
 * **CSS:** Sayfa düzeni, Flexbox yerleşimleri ve medya sorguları (stil.css)
-* **JavaScript:** DOM manipülasyonu, form doğrulama, filtreleme mantığı ve localStorage yönetimi (uygulama.js)
+* **JavaScript:** DOM manipülasyonu, form doğrulama, filtreleme mantığı ve veri tabanı yönetimi (uygulama.js)
 
 ## Kurulum ve Çalıştırma
 
