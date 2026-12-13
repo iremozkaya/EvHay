@@ -17,6 +17,7 @@ Bu projeyi Ağ Tabanlı Programlamaya Giriş dersi kapsamında, temel web teknol
 * **HTML:** Sayfa iskeleti ve form yapıları (index.html, ilan_formu.html, about.html)
 * **CSS:** Sayfa düzeni, Flexbox yerleşimleri ve medya sorguları (stil.css)
 * **JavaScript:** DOM manipülasyonu, form doğrulama, filtreleme mantığı ve veri tabanı yönetimi (uygulama.js)
+* **Veritabanı:** Supabase (`ilanlar` ve `basvurular` tabloları)
 
 ## Kurulum ve Çalıştırma
 
