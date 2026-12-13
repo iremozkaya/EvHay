@@ -2,7 +2,7 @@
 
 :root {
     --ana-renk: #324626;
-    --vurgu-renk: #e2a77a;
+    --vurgu-renk: #bf7741;
     --baglanti-renk: #7a9757;
     --zemin: #fafaef;
     --kenar: rgb(187, 184, 184);
@@ -22,7 +22,6 @@ header {
     display: flex;
     align-items: center;
     padding: 6px 12px;
-    background-color: var(--ana-renk);
     background-color: var(--ana-renk);
     font-size: 1.3rem;
     color: var(--zemin);
@@ -229,6 +228,12 @@ textarea:focus {
     .tanitim,
     .hakkimda-kartlar {
         flex-direction: column;
+    }
+
+    #ilanListesi {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 24px;
     }
 
 }

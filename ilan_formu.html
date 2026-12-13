@@ -1,8 +1,11 @@
-<html>
+<!DOCTYPE html>
+<html lang="tr">
 
 <head>
+    <meta charset="UTF-8">
     <title> İlan Sayfası</title>
     <link rel="stylesheet" href="stil.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="uygulama.js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
@@ -88,8 +91,20 @@
                     </td>
                 </tr>
                 <tr>
-                    <td>Hayvanınız insanlarla, çocuklarla ve diğer evcil hayvanlarla anlaşabiliyor mu?</td>
-                    <td><input type="text" id="ilanUyum" name="uyum"></td>
+                    <td>Hayvanınız çocuklarla uyumlu mu?</td>
+                    <td>
+                        <label><input type="radio" name="cocukUyum" value="evet">evet</label>
+                        <label><input type="radio" name="cocukUyum" value="hayir">hayır</label>
+                        <label><input type="radio" name="cocukUyum" value="bilmiyorum">bilmiyorum</label>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Hayvanınız diğer hayvanlarla uyumlu mu?</td>
+                    <td>
+                        <label><input type="radio" name="hayvanUyum" value="evet">evet</label>
+                        <label><input type="radio" name="hayvanUyum" value="hayir">hayır</label>
+                        <label><input type="radio" name="hayvanUyum" value="bilmiyorum">bilmiyorum</label>
+                    </td>
                 </tr>
                 <tr>
                     <td>Hayvan verilirken yanında temel eşyaları da teslim edilecek mi?</td>

@@ -1,22 +1,28 @@
+const supabaseUrl = "https://vggduivihczmgfbccakc.supabase.co";
+const supabaseKey = "sb_publishable_Z6FfauKevm1TXDHnOM9NTA_6pCoYvIH";
+const db = supabase.createClient(supabaseUrl, supabaseKey);
 
-let ilanlar = JSON.parse(localStorage.getItem("evhayIlanlar"));
-if (ilanlar === null) {
-    ilanlar = [];
+
+function uyumMetni(deger) {
+    if (deger === "evet") return "Uyumlu ✅";
+    if (deger === "hayir") return "Uyumlu değil ❌";
+    return "Bilinmiyor ❔";
 }
-
 
 const ilanKaydetDugmesi = document.querySelector("#ilanKaydet");
 
 /* ILAN KAYDETME*/
 
 if (ilanKaydetDugmesi !== null) {
-    ilanKaydetDugmesi.addEventListener("click", function () {
+    ilanKaydetDugmesi.addEventListener("click", async function () {
         const ad = document.querySelector("#ilanAd").value;
         const soyad = document.querySelector("#ilanSoyad").value;
         const telefon = document.querySelector("#ilanTel").value;
+        const email = document.querySelector("#ilanEmail").value;
         const cins = document.querySelector("#ilanCins").value;
         const neden = document.querySelector("#ilanNeden").value;
-        const uyum = document.querySelector("#ilanUyum").value;
+        const seciliCocukUyum = document.querySelector('input[name="cocukUyum"]:checked');
+        const seciliHayvanUyum = document.querySelector('input[name="hayvanUyum"]:checked');
         const esyalar = document.querySelector("#ilanEsya").value;
         const seciliHastalik = document.querySelector('input[name="hastalik"]:checked');
         const hastalikAciklama = document.querySelector("#ilanHastalik").value;
@@ -37,21 +43,29 @@ if (ilanKaydetDugmesi !== null) {
             }
         }
 
+
+
         const yeniIlan = {
             sahip: ad + " " + soyad,
             telefon: telefon,
+            email: email,
             cins: cins,
             neden: neden,
             hastalik: hastalikDurumu,
-            uyum: uyum,
+            cocukUyumu: seciliCocukUyum ? seciliCocukUyum.value : "bilinmiyor",
+            hayvanUyumu: seciliHayvanUyum ? seciliHayvanUyum.value : "bilinmiyor",
             esyalar: esyalar
         };
 
-        ilanlar.push(yeniIlan);
-        localStorage.setItem("evhayIlanlar", JSON.stringify(ilanlar));
-
+        const { error } = await db.from("ilanlar").insert([yeniIlan]);
+        if (error) {
+            mesaj.textContent = "Kayıt sırasında hata oluştu: " + error.message;
+            return;
+        }
         mesaj.textContent = "İlanınız başarıyla kaydedildi! Ana sayfada listeleniyor.";
         document.querySelector("#ilan_formu").reset();
+
+
     });
 }
 
@@ -59,50 +73,63 @@ if (ilanKaydetDugmesi !== null) {
 
 const ilanListesiAlani = document.querySelector("#ilanListesi");
 
-if (ilanListesiAlani !== null) {
+async function ilanlariYukle() {
+    const { data: ilanlar, error } = await db.from("ilanlar").select("*");
+
+    if (error) {
+        ilanListesiAlani.textContent = "Hata: " + error.message;
+        return;
+    }
+
     if (ilanlar.length === 0) {
         ilanListesiAlani.textContent = "Henüz yayınlanmış bir ilan bulunmuyor.";
-    } else {
-        for (let i = 0; i < ilanlar.length; i++) {
-            const ilan = ilanlar[i];
-            const kart = document.createElement("div");
-            kart.classList.add("kartlar");
+        return;
+    }
 
-            kart.innerHTML =
-                "<h5>" + ilan.cins + " - Sahiplendirme İlanı</h5>" +
-                "<p><strong>İlan Sahibi:</strong> " + ilan.sahip + " (" + ilan.telefon + ")</p>" +
-                "<p><strong>Sahiplendirme Nedeni:</strong> " + ilan.neden + "</p>" +
-                "<p><strong>Sağlık Durumu:</strong> " + (ilan.hastalik || "Belirtilmedi") + "</p>" +
-                "<p><strong>Uyum Durumu:</strong> " + ilan.uyum + "</p>" +
-                "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
+    ilanListesiAlani.innerHTML = "";
 
-            const silButonu = document.createElement("button");
-            silButonu.textContent = "İlanı Sil";
+    for (let i = 0; i < ilanlar.length; i++) {
+        const ilan = ilanlar[i];
+        const kart = document.createElement("div");
+        kart.classList.add("kartlar");
 
-            silButonu.addEventListener("click", function () {
-                if (confirm("Bu ilanı silmek istediğinize emin misiniz?")) {
-                    ilanlar.splice(i, 1);
-                    localStorage.setItem("evhayIlanlar", JSON.stringify(ilanlar));
-                    location.reload();
-                }
-            });
+        kart.innerHTML =
+            "<h5>" + ilan.cins + " - Sahiplendirme İlanı</h5>" +
+            "<p><strong>İlan Sahibi:</strong> " + ilan.sahip + " (" + ilan.telefon + ")</p>" +
+            "<p><strong>Sahiplendirme Nedeni:</strong> " + ilan.neden + "</p>" +
+            "<p><strong>Sağlık Durumu:</strong> " + (ilan.hastalik || "Belirtilmedi") + "</p>" +
+            "<p><strong>Çocuklarla Uyum:</strong> " + uyumMetni(ilan.cocukUyumu) + "</p>" +
+            "<p><strong>Diğer Hayvanlarla Uyum:</strong> " + uyumMetni(ilan.hayvanUyumu) + "</p>" +
+            "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
 
-            kart.appendChild(silButonu);
+        const silButonu = document.createElement("button");
+        silButonu.textContent = "İlanı Sil";
 
+        silButonu.addEventListener("click", async function () {
+            if (confirm("Bu ilanı silmek istediğinize emin misiniz?")) {
+                await db.from("ilanlar").delete().eq("id", ilan.id);
+                location.reload();
+            }
+        });
 
-            ilanListesiAlani.appendChild(kart);
-        }
+        kart.appendChild(silButonu);
+        ilanListesiAlani.appendChild(kart);
     }
 }
 
+if (ilanListesiAlani !== null) {
+    ilanlariYukle();
+}
 /*BASVURU ALINMASI*/
 
 const basvuruKaydetDugmesi = document.querySelector("#basvuruKaydet");
 
 if (basvuruKaydetDugmesi !== null) {
-    basvuruKaydetDugmesi.addEventListener("click", function () {
+    basvuruKaydetDugmesi.addEventListener("click", async function () {
         const ad = document.querySelector("#basvuruAd").value;
         const soyad = document.querySelector("#basvuruSoyad").value;
+        const email = document.querySelector("#basvuruEmail").value;
+        const telefon = document.querySelector("#basvuruTel").value;
         const secilenCins = document.querySelector("#basvuruCins").value;
         const seciliCocuk = document.querySelector('input[name="cocuk"]:checked');
         const seciliHayvan = document.querySelector('input[name="hayvan"]:checked');
@@ -110,13 +137,25 @@ if (basvuruKaydetDugmesi !== null) {
         const basvuruMesaj = document.querySelector("#basvuruSonuc");
         const uygunIlanlarAlani = document.querySelector("#uygunIlanlar");
 
-        if (ad === "" || soyad === "") {
-            basvuruMesaj.textContent = "Lütfen adınızı ve soyadınızı giriniz.";
+        if (ad === "" || soyad === "" || telefon === "") {
+            basvuruMesaj.textContent = "Lütfen ad, soyad ve telefon alanlarını doldurunuz.";
             return;
         }
 
         const cocukVarMi = seciliCocuk ? seciliCocuk.value : "hayir";
         const hayvanVarMi = seciliHayvan ? seciliHayvan.value : "hayir";
+
+        await db.from("basvurular").insert([{
+            ad: ad,
+            soyad: soyad,
+            email: email,
+            telefon: telefon,
+            secilenCins: secilenCins,
+            cocukVarMi: cocukVarMi,
+            hayvanVarMi: hayvanVarMi
+        }]);
+
+        const { data: ilanlar } = await db.from("ilanlar").select("*");
 
         basvuruMesaj.textContent = "Başvurunuz alındı! Aşağıdaki ilanları inceleyebilirsiniz:";
         uygunIlanlarAlani.innerHTML = "";
@@ -131,23 +170,14 @@ if (basvuruKaydetDugmesi !== null) {
         for (let i = 0; i < ilanlar.length; i++) {
             const ilan = ilanlar[i];
 
-            const uyumMetni = (ilan.uyum || "").toLowerCase();
-
-            const uyumsuzMu = (cocukVarMi === "evet" || hayvanVarMi === "evet") &&
-                (uyumMetni.includes("hayır") || uyumMetni.includes("anlaşamaz"));
+            const cocukSorunu = cocukVarMi === "evet" && ilan.cocukUyumu === "hayir";
+            const hayvanSorunu = hayvanVarMi === "evet" && ilan.hayvanUyumu === "hayir";
+            const uyumsuzMu = cocukSorunu || hayvanSorunu;
 
             if ((secilenCins === "" || ilan.cins === secilenCins) && !uyumsuzMu) {
                 bulunanSayisi = bulunanSayisi + 1;
 
-                const basvurular = JSON.parse(localStorage.getItem("evhayBasvurular")) || [];
-                basvurular.push({
-                    ad: ad,
-                    soyad: soyad,
-                    secilenCins: secilenCins,
-                    cocukVarMi: cocukVarMi,
-                    hayvanVarMi: hayvanVarMi
-                });
-                localStorage.setItem("evhayBasvurular", JSON.stringify(basvurular));
+
 
                 /*FILTRELI ILAN LISTELEME*/
 
@@ -159,7 +189,8 @@ if (basvuruKaydetDugmesi !== null) {
                     "<p><strong>İlan Sahibi:</strong> " + ilan.sahip + " (" + ilan.telefon + ")</p>" +
                     "<p><strong>Sahiplendirme Nedeni:</strong> " + ilan.neden + "</p>" +
                     "<p><strong>Sağlık Durumu:</strong> " + (ilan.hastalik || "Belirtilmedi") + "</p>" +
-                    "<p><strong>Uyum Durumu:</strong> " + ilan.uyum + "</p>" +
+                    "<p><strong>Çocuklarla Uyum:</strong> " + uyumMetni(ilan.cocukUyumu) + "</p>" +
+                    "<p><strong>Diğer Hayvanlarla Uyum:</strong> " + uyumMetni(ilan.hayvanUyumu) + "</p>" +
                     "<p><strong>Yanında Verilecek Eşyalar:</strong> " + ilan.esyalar + "</p>";
 
                 uygunIlanlarAlani.appendChild(kart);
